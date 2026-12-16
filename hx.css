@@ -168,10 +168,18 @@ table.hx-compact-table {
   font-size: 14px;
   max-width: 300px;
 
+  h2,
   h3 {
     color: #08b;
-    font-size: 20px;
     margin-bottom: 6px !important;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
   }
 
   ul {
@@ -194,6 +202,7 @@ table.hx-compact-table {
 /* This block is for fancy headers
 /*********************************************/
 /* Fancy header - no lowercase, all caps. */
+h2.hx-smallcaps,
 h3.hx-smallcaps,
 h4.hx-smallcaps {
   font-variant: small-caps;
@@ -236,6 +245,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -253,6 +263,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -270,6 +281,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -287,6 +299,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -308,6 +321,7 @@ h4.hx-superbold {
     font-weight: bold !important;
   }
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -325,6 +339,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -342,6 +357,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -355,6 +371,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -371,6 +388,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -388,6 +406,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -406,6 +425,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -426,6 +446,7 @@ h4.hx-superbold {
   padding: 10px 10px 5px 15px;
   margin: 40px;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
@@ -445,6 +466,7 @@ h4.hx-superbold {
   float: right;
   width: 45%;
 
+  h2,
   h3,
   h4 {
     font-variant: small-caps;
