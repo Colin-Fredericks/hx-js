@@ -167,7 +167,7 @@ table.hx-compact-table {
   margin: 8px;
   font-size: 14px;
   max-width: 300px;
-  position:relative;
+  position: relative;
   z-index: 10; /* Float above wide on-page elements */
 
   h2,
