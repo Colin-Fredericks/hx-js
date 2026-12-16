@@ -923,9 +923,9 @@ var HXGlobalJS = function () {
   function makeAutoTOC() {
     // Add the container for the TOC
     if ($('.edx-notes-wrapper-content').length) {
-      $('.edx-notes-wrapper-content:first-of-type').prepend(
+      $($('.edx-notes-wrapper-content')[0]).prepend($(
         '<div id="auto_toc" class="hx-autotoc"></div>',
-      );
+      ));
     } else {
       $($('#seq_content .vert .xblock')[0]).prepend(
         '<div id="auto_toc" class="hx-autotoc"></div>',
@@ -942,8 +942,12 @@ var HXGlobalJS = function () {
 
     // For each header, add it to the list and make a link.
     allHeaders.each(function (i) {
-      // Set the id of the element to link to.
-      $(this).attr('id', 'TOCLink' + i);
+
+      // Insert a zero-width span to jump to.
+      let target_span = $("<span id='" + "TOCLink" + i + "'></span>");
+
+      // Set a class on the element to link to.
+      $(this).prepend(target_span);
 
       let TOCEntry = $(this).text();
       let TOCLevel;

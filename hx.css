@@ -167,9 +167,12 @@ table.hx-compact-table {
   margin: 8px;
   font-size: 14px;
   max-width: 300px;
+  position:relative;
+  z-index: 10; /* Float above wide on-page elements */
 
   h2,
-  h3 {
+  h3,
+  h4 {
     color: #08b;
     margin-bottom: 6px !important;
   }
@@ -180,6 +183,10 @@ table.hx-compact-table {
 
   h3 {
     font-size: 18px;
+  }
+
+  h4 {
+    font-size: 14px;
   }
 
   ul {
