@@ -524,7 +524,7 @@ var HXGlobalJS = function () {
       $('.sequence-nav').hide();
       // $('.sequence-bottom').hide();
       $('.sequence > .path').hide();
-      $('h3.unit-title').hide();
+      $('.unit-title').hide();
     }
 
     /**************************************/
@@ -917,7 +917,7 @@ var HXGlobalJS = function () {
 
   /**************************************/
   // Automatic Table of Contents maker.
-  // Uses h3 and h4 elements, links them up.
+  // Uses header elements, links them up.
   // Set hxLocalOptions.makeTOC = true to use.
   /**************************************/
   function makeAutoTOC() {
@@ -932,10 +932,10 @@ var HXGlobalJS = function () {
       );
     }
     // Using text instead of objects to make nesting easier.
-    let auto_toc = '<h3>Table of Contents</h3><ul>';
+    let auto_toc = '<h2>Table of Contents</h2><ul>';
 
-    // Get all the h3 and h4 elements on the page.
-    let allHeaders = $('h3, h4').filter(function () {
+    // Get all the h2, h3, and h4 elements on the page.
+    let allHeaders = $('h2, h3, h4').filter(function () {
       // Remove anything that's hidden away.
       return $(this).is(':visible');
     });
@@ -947,9 +947,9 @@ var HXGlobalJS = function () {
 
       let TOCEntry = $(this).text();
       let TOCLevel;
-      if ($(this).is('h3')) {
+      if ($(this).is('h2')) {
         TOCLevel = 3;
-        if ($(allHeaders[i - 1]).is('h3') || i === 0) {
+        if ($(allHeaders[i - 1]).is('h2') || i === 0) {
           auto_toc +=
             '<li class="autotoc' +
             TOCLevel +
@@ -958,7 +958,7 @@ var HXGlobalJS = function () {
             '">' +
             TOCEntry +
             '</a></li>';
-        } else if ($(allHeaders[i - 1]).is('h4')) {
+        } else if ($(allHeaders[i - 1]).is('h3')) {
           auto_toc +=
             '</ul></li><li class="autotoc' +
             TOCLevel +
@@ -969,9 +969,9 @@ var HXGlobalJS = function () {
             '</a></li>';
         }
       }
-      if ($(this).is('h4')) {
+      if ($(this).is('h3')) {
         TOCLevel = 4;
-        if ($(allHeaders[i - 1]).is('h3')) {
+        if ($(allHeaders[i - 1]).is('h2')) {
           if (i > 0) {
             auto_toc.slice(0, auto_toc.length - 5);
           }
@@ -983,7 +983,7 @@ var HXGlobalJS = function () {
             '">' +
             TOCEntry +
             '</a></li>';
-        } else if ($(allHeaders[i - 1]).is('h4')) {
+        } else if ($(allHeaders[i - 1]).is('h3')) {
           auto_toc +=
             '<li class="autotoc' +
             TOCLevel +
@@ -1005,7 +1005,7 @@ var HXGlobalJS = function () {
   // Finds <span class="hx-footnote#">[#]</span>
   // Links to <div class="hx-footnote-target#">
   // Does some rearranging and formatting.
-  // Must have HTML component with h3 header "Footnotes"
+  // Must have HTML component with h2 header "Footnotes"
   /***********************************/
   function makeFootnotes(allFootnotes) {
     let this_footnote,
@@ -1024,7 +1024,7 @@ var HXGlobalJS = function () {
       $(this_footnote).wrap('<sup></sup>');
 
       // Move the footnote target divs to the appropriate location
-      footnote_components = $('h3:contains("Footnote")');
+      footnote_components = $('h2:contains("Footnote")');
       destination_component = $(
         footnote_components[footnote_components.length - 1],
       ).parent();
